@@ -20,7 +20,19 @@ public class FullNameApplication {
         System.out.println("Suffix:");
         String suffix = scanner.nextLine();
 
-        System.out.printf("%s %s %s, %s", firstName, middleName, lastName, suffix);
+        String formattedName = firstName.trim();
+
+        if (!middleName.isEmpty()) {
+            formattedName = formattedName + " " + middleName.trim() + " " + lastName.trim();
+        } else {
+            formattedName = formattedName + " " + lastName.trim();
+        }
+
+        if (!suffix.isEmpty()) {
+            formattedName = formattedName + ", " + suffix.trim();
+        }
+
+        System.out.printf(formattedName);
     }
 
 }
